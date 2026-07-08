@@ -1,0 +1,104 @@
+{
+  "schema": "public",
+  "tableName": "inventory",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "inventory_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 7000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "product_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "warehouse_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "defaultValue": "1"
+    },
+    {
+      "name": "quantity",
+      "type": "INTEGER",
+      "nullable": false,
+      "defaultValue": "0"
+    },
+    {
+      "name": "min_threshold",
+      "type": "INTEGER",
+      "nullable": false,
+      "defaultValue": "5"
+    },
+    {
+      "name": "max_threshold",
+      "type": "INTEGER",
+      "nullable": true,
+      "defaultValue": "100"
+    },
+    {
+      "name": "last_updated",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "updated_by",
+      "type": "BIGINT",
+      "nullable": false
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_inventory",
+        "columns": [
+          "inventory_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_inventory_product",
+        "columns": [
+          "product_id"
+        ],
+        "referencedTable": "products",
+        "referencedColumns": [
+          "product_id"
+        ],
+        "onDelete": "CASCADE",
+        "onUpdate": "CASCADE"
+      },
+      {
+        "name": "fk_inventory_warehouse",
+        "columns": [
+          "warehouse_id"
+        ],
+        "referencedTable": "warehouses",
+        "referencedColumns": [
+          "warehouse_id"
+        ],
+        "onDelete": "RESTRICT",
+        "onUpdate": "RESTRICT"
+      },
+      {
+        "name": "fk_inventory_updated_by",
+        "columns": [
+          "updated_by"
+        ],
+        "referencedTable": "users",
+        "referencedColumns": [
+          "user_id"
+        ],
+        "onDelete": "NO_ACTION",
+        "onUpdate": "NO_ACTION"
+      }
+    ]
+  }
+}

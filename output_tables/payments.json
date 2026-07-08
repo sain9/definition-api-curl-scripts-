@@ -1,0 +1,113 @@
+{
+  "schema": "public",
+  "tableName": "payments",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "payment_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 4000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "order_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "amount",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 12,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "payment_method",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50
+    },
+    {
+      "name": "payment_date",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50,
+      "defaultValue": "PENDING"
+    },
+    {
+      "name": "transaction_id",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 100
+    },
+    {
+      "name": "payment_gateway_response",
+      "type": "JSONB",
+      "nullable": true
+    },
+    {
+      "name": "refund_date",
+      "type": "TIMESTAMP",
+      "nullable": true
+    },
+    {
+      "name": "refund_amount",
+      "type": "DECIMAL",
+      "nullable": true,
+      "precision": 12,
+      "scale": 2,
+      "defaultValue": "0.00"
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_payments",
+        "columns": [
+          "payment_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_payments_order",
+        "columns": [
+          "order_id"
+        ],
+        "referencedTable": "orders",
+        "referencedColumns": [
+          "order_id"
+        ],
+        "onDelete": "RESTRICT",
+        "onUpdate": "RESTRICT"
+      },
+      {
+        "name": "fk_payments_user",
+        "columns": [
+          "user_id"
+        ],
+        "referencedTable": "users",
+        "referencedColumns": [
+          "user_id"
+        ],
+        "onDelete": "RESTRICT",
+        "onUpdate": "RESTRICT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "public",
+  "tableName": "brands",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "brand_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 500,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "brand_name",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 100
+    },
+    {
+      "name": "logo_url",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 500
+    },
+    {
+      "name": "website",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 200
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "is_active",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "true"
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_brands",
+        "columns": [
+          "brand_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": []
+  }
+}

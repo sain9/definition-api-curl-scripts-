@@ -1,0 +1,87 @@
+{
+  "schema": "public",
+  "tableName": "users",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "user_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 1000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "username",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50
+    },
+    {
+      "name": "email",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 255
+    },
+    {
+      "name": "first_name",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 100
+    },
+    {
+      "name": "last_name",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 100
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 20
+    },
+    {
+      "name": "is_active",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "true"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "last_login",
+      "type": "TIMESTAMPTZ",
+      "nullable": true
+    },
+    {
+      "name": "role",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50,
+      "defaultValue": "USER"
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_users",
+        "columns": [
+          "user_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": []
+  }
+}

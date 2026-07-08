@@ -1,0 +1,159 @@
+{
+  "schema": "public",
+  "tableName": "orders",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "order_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 2000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "order_number",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50
+    },
+    {
+      "name": "user_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "order_date",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50,
+      "defaultValue": "PENDING"
+    },
+    {
+      "name": "total_amount",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 12,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "subtotal",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 12,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "tax_amount",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 10,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "shipping_amount",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 10,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "discount_amount",
+      "type": "DECIMAL",
+      "nullable": true,
+      "precision": 10,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "shipping_address",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "billing_address",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "payment_method",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 50
+    },
+    {
+      "name": "payment_status",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50,
+      "defaultValue": "PENDING"
+    },
+    {
+      "name": "shipping_method",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 50
+    },
+    {
+      "name": "shipping_tracking_number",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 100
+    },
+    {
+      "name": "shipped_date",
+      "type": "TIMESTAMP",
+      "nullable": true
+    },
+    {
+      "name": "delivered_date",
+      "type": "TIMESTAMP",
+      "nullable": true
+    },
+    {
+      "name": "cancelled_date",
+      "type": "TIMESTAMP",
+      "nullable": true
+    },
+    {
+      "name": "notes",
+      "type": "TEXT",
+      "nullable": true
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_orders",
+        "columns": [
+          "order_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_orders_user",
+        "columns": [
+          "user_id"
+        ],
+        "referencedTable": "users",
+        "referencedColumns": [
+          "user_id"
+        ],
+        "onDelete": "RESTRICT",
+        "onUpdate": "RESTRICT"
+      }
+    ]
+  }
+}

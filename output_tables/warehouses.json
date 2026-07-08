@@ -1,0 +1,75 @@
+{
+  "schema": "public",
+  "tableName": "warehouses",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "warehouse_id",
+      "type": "INTEGER",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 1,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "warehouse_name",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 100
+    },
+    {
+      "name": "address",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "city",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 100
+    },
+    {
+      "name": "state",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 50
+    },
+    {
+      "name": "postal_code",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 20
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 50,
+      "defaultValue": "USA"
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 20
+    },
+    {
+      "name": "is_active",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "true"
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_warehouses",
+        "columns": [
+          "warehouse_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": []
+  }
+}

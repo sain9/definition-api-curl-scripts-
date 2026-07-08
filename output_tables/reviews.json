@@ -1,0 +1,97 @@
+{
+  "schema": "public",
+  "tableName": "reviews",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "review_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 5000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "product_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "user_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "rating",
+      "type": "INTEGER",
+      "nullable": false,
+      "defaultValue": "0"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 200
+    },
+    {
+      "name": "comment",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "is_verified",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "false"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_reviews",
+        "columns": [
+          "review_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_reviews_product",
+        "columns": [
+          "product_id"
+        ],
+        "referencedTable": "products",
+        "referencedColumns": [
+          "product_id"
+        ],
+        "onDelete": "CASCADE",
+        "onUpdate": "CASCADE"
+      },
+      {
+        "name": "fk_reviews_user",
+        "columns": [
+          "user_id"
+        ],
+        "referencedTable": "users",
+        "referencedColumns": [
+          "user_id"
+        ],
+        "onDelete": "RESTRICT",
+        "onUpdate": "RESTRICT"
+      }
+    ]
+  }
+}

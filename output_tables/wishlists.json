@@ -1,0 +1,73 @@
+{
+  "schema": "public",
+  "tableName": "wishlists",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "wishlist_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 6000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "user_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "product_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "added_date",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "notes",
+      "type": "TEXT",
+      "nullable": true
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_wishlists",
+        "columns": [
+          "wishlist_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_wishlists_user",
+        "columns": [
+          "user_id"
+        ],
+        "referencedTable": "users",
+        "referencedColumns": [
+          "user_id"
+        ],
+        "onDelete": "CASCADE",
+        "onUpdate": "CASCADE"
+      },
+      {
+        "name": "fk_wishlists_product",
+        "columns": [
+          "product_id"
+        ],
+        "referencedTable": "products",
+        "referencedColumns": [
+          "product_id"
+        ],
+        "onDelete": "CASCADE",
+        "onUpdate": "CASCADE"
+      }
+    ]
+  }
+}

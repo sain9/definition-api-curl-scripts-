@@ -1,0 +1,13 @@
+id,table
+1,users
+2,warehouses
+3,categories
+4,brands
+5,addresses
+6,products
+7,orders
+8,order_items
+9,payments
+10,reviews
+11,wishlists
+12,inventory

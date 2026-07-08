@@ -1,0 +1,68 @@
+{
+  "schema": "public",
+  "tableName": "categories",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "category_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 100,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "category_name",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 100
+    },
+    {
+      "name": "parent_category_id",
+      "type": "BIGINT",
+      "nullable": true
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "is_active",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "true"
+    },
+    {
+      "name": "display_order",
+      "type": "INTEGER",
+      "nullable": true,
+      "defaultValue": "0"
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_categories",
+        "columns": [
+          "category_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_categories_parent",
+        "columns": [
+          "parent_category_id"
+        ],
+        "referencedTable": "categories",
+        "referencedColumns": [
+          "category_id"
+        ],
+        "onDelete": "NO_ACTION",
+        "onUpdate": "NO_ACTION"
+      }
+    ]
+  }
+}

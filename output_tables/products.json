@@ -1,0 +1,159 @@
+{
+  "schema": "public",
+  "tableName": "products",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "product_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 1000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "product_name",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 200
+    },
+    {
+      "name": "slug",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 200
+    },
+    {
+      "name": "sku",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "short_description",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 500
+    },
+    {
+      "name": "price",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 10,
+      "scale": 2
+    },
+    {
+      "name": "sale_price",
+      "type": "DECIMAL",
+      "nullable": true,
+      "precision": 10,
+      "scale": 2
+    },
+    {
+      "name": "cost_price",
+      "type": "DECIMAL",
+      "nullable": true,
+      "precision": 10,
+      "scale": 2
+    },
+    {
+      "name": "quantity_in_stock",
+      "type": "INTEGER",
+      "nullable": false,
+      "defaultValue": "0"
+    },
+    {
+      "name": "is_active",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "true"
+    },
+    {
+      "name": "is_featured",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "false"
+    },
+    {
+      "name": "category_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "brand_id",
+      "type": "BIGINT",
+      "nullable": true
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    },
+    {
+      "name": "created_by",
+      "type": "BIGINT",
+      "nullable": false
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_products",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_products_category",
+        "columns": [
+          "category_id"
+        ],
+        "referencedTable": "categories",
+        "referencedColumns": [
+          "category_id"
+        ],
+        "onDelete": "RESTRICT",
+        "onUpdate": "RESTRICT"
+      },
+      {
+        "name": "fk_products_brand",
+        "columns": [
+          "brand_id"
+        ],
+        "referencedTable": "brands",
+        "referencedColumns": [
+          "brand_id"
+        ],
+        "onDelete": "SET_NULL",
+        "onUpdate": "SET_NULL"
+      },
+      {
+        "name": "fk_products_created_by",
+        "columns": [
+          "created_by"
+        ],
+        "referencedTable": "users",
+        "referencedColumns": [
+          "user_id"
+        ],
+        "onDelete": "NO_ACTION",
+        "onUpdate": "NO_ACTION"
+      }
+    ]
+  }
+}

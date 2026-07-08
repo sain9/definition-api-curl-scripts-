@@ -1,0 +1,104 @@
+{
+  "schema": "public",
+  "tableName": "order_items",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "order_item_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 3000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "order_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "product_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "quantity",
+      "type": "INTEGER",
+      "nullable": false,
+      "defaultValue": "1"
+    },
+    {
+      "name": "unit_price",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 10,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "discount_price",
+      "type": "DECIMAL",
+      "nullable": true,
+      "precision": 10,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "total_price",
+      "type": "DECIMAL",
+      "nullable": false,
+      "precision": 12,
+      "scale": 2,
+      "defaultValue": "0.00"
+    },
+    {
+      "name": "product_name_snapshot",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 200
+    },
+    {
+      "name": "product_sku_snapshot",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_order_items",
+        "columns": [
+          "order_item_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_order_items_order",
+        "columns": [
+          "order_id"
+        ],
+        "referencedTable": "orders",
+        "referencedColumns": [
+          "order_id"
+        ],
+        "onDelete": "CASCADE",
+        "onUpdate": "CASCADE"
+      },
+      {
+        "name": "fk_order_items_product",
+        "columns": [
+          "product_id"
+        ],
+        "referencedTable": "products",
+        "referencedColumns": [
+          "product_id"
+        ],
+        "onDelete": "RESTRICT",
+        "onUpdate": "RESTRICT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "public",
+  "tableName": "addresses",
+  "version": "1.0",
+  "columns": [
+    {
+      "name": "address_id",
+      "type": "BIGINT",
+      "nullable": false,
+      "identity": true,
+      "identityStartWith": 8000,
+      "identityIncrementBy": 1
+    },
+    {
+      "name": "user_id",
+      "type": "BIGINT",
+      "nullable": false
+    },
+    {
+      "name": "address_type",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 20,
+      "defaultValue": "SHIPPING"
+    },
+    {
+      "name": "address_line1",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 200
+    },
+    {
+      "name": "address_line2",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 200
+    },
+    {
+      "name": "city",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 100
+    },
+    {
+      "name": "state",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50
+    },
+    {
+      "name": "postal_code",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 20
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR",
+      "nullable": false,
+      "length": 50,
+      "defaultValue": "USA"
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR",
+      "nullable": true,
+      "length": 20
+    },
+    {
+      "name": "is_default",
+      "type": "BOOLEAN",
+      "nullable": true,
+      "defaultValue": "false"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "defaultValue": "CURRENT_TIMESTAMP"
+    }
+  ],
+  "constraints": {
+    "primaryKeys": [
+      {
+        "name": "pk_addresses",
+        "columns": [
+          "address_id"
+        ]
+      }
+    ],
+    "uniqueKeys": [],
+    "foreignKeys": [
+      {
+        "name": "fk_addresses_user",
+        "columns": [
+          "user_id"
+        ],
+        "referencedTable": "users",
+        "referencedColumns": [
+          "user_id"
+        ],
+        "onDelete": "CASCADE",
+        "onUpdate": "CASCADE"
+      }
+    ]
+  }
+}
